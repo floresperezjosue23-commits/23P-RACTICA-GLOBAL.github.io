@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Desarrollo Web Práctica Global</title>
+<link rel="stylesheet" href="css/estilos.css">
+  <style>
+    :root {
+      --primary-color: #003366;
+      --secondary-color: #00509e;
+      --accent-color: #ffd700;
+      --text-color: #111;
+      --bg-color: #f4f4f9;
+      --section-bg: #fafafa;
+    }
+    
+    body {
+      font-family: system-ui, sans-serif; 
+      line-height: 1.5; 
+      margin: 0; 
+      color: var(--text-color); 
+      background: var(--bg-color);
+    }
+    
+    header {
+      padding: 20px; 
+      text-align: center; 
+      background: var(--primary-color); 
+      color: white;
+    }
+    
+    header h1 {
+      margin: 0; 
+      font-size: 1.8rem;
+    }
+    
+    header p {
+      margin: 6px 0 0; 
+      font-size: 1rem; 
+      color: #e0e0e0;
+    }
+    
+    nav {
+      background: var(--secondary-color); 
+      display: flex; 
+      flex-wrap: wrap; 
+      justify-content: center; 
+      gap: 20px; 
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    nav a {
+      color: white; 
+      text-decoration: none; 
+      font-weight: bold; 
+      transition: 0.3s;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+    
+    nav a:hover {
+      color: var(--accent-color);
+      background: rgba(255,255,255,0.1);
+    }
+
+    section {
+      margin: 20px auto; 
+      padding: 14px; 
+      border-radius: 10px; 
+      background: var(--section-bg); 
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05); 
+      max-width: 1000px;
+    }
+    
+    pre {
+      background: #111; 
+      color: #0f0; 
+      padding: 12px; 
+      overflow: auto; 
+      border-radius: 6px;
+    }
+    
+    .example {
+      border-left: 4px solid #2b8; 
+      padding: 10px; 
+      background: #fff; 
+      margin: 10px 0;
+    }
+
+    .selector-ejemplo p {
+      color: darkblue;
+    }
+    
+    .texto-fuente {
+      font-size: 1.4rem; 
+      font-style: italic; 
+      color: #663399;
+    }
+    
+    .tipografia-externa {
+      font-family: 'Courier New', monospace; 
+      color: #006600;
+    }
+    
+    .caja {
+      border: 2px solid #333; 
+      padding: 10px; 
+      margin: 10px; 
+      background: #eaf7ff;
+    }
+    
+    .relleno-margen {
+      border: 2px solid green; 
+      margin: 20px; 
+      padding: 25px; 
+      background: #f9fff0;
+    }
+    
+    .bordes-ejemplo {
+      border: 4px dashed brown; 
+      padding: 10px;
+    }
+    
+    .box-sizing {
+      box-sizing: border-box; 
+      width: 200px; 
+      padding: 20px; 
+      border: 5px solid red; 
+      background: #ffe;
+    }
+    
+    .color-fondo {
+      background: #ffe4b5; 
+      padding: 10px;
+    }
+    
+    .unidad-px {
+      font-size: 16px; 
+      color: #444;
+    }
+    
+    .unidad-em {
+      font-size: 2em; 
+      color: #0077b6;
+    }
+    
+    .unidad-rem {
+      font-size: 1.5rem; 
+      color: #d62828;
+    }
+    
+    .gradiente {
+      background: linear-gradient(to right, #ffcc00, #ff6600); 
+      color: white; 
+      padding: 15px; 
+      border-radius: 8px; 
+      text-shadow: 1px 1px 3px black;
+    }
+    
+    .pseudo-hover:hover {
+      color: orange;
+      transform: scale(1.1);
+    }
+    
+    .pseudo-elemento::before {
+      content: "Antes - ";
+    }
+    
+    .pseudo-elemento::after {
+      content: " - Después";
+    }
+    
+    .menu__item {
+      padding: 8px 12px;
+      margin: 5px;
+      border-radius: 4px;
+    }
+    
+    .menu__item--activo {
+      background: #ff4444;
+      color: white;
+    }
+    
+    .flex-container {
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      background: #f0f8ff;
+      border-radius: 8px;
+    }
+    
+    .flex-item {
+      padding: 15px;
+      background: #4CAF50;
+      color: white;
+      border-radius: 5px;
+      text-align: center;
+    }
+    
+    .grid-container {
+      display: grid;
+      gap: 10px;
+      padding: 10px;
+      background: #fff3e0;
+      border-radius: 8px;
+    }
+    
+    .grid-item {
+      padding: 15px;
+      background: #FF9800;
+      color: white;
+      border-radius: 5px;
+      text-align: center;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .animated-element {
+      animation: bounce 2s infinite;
+      padding: 15px;
+      background: #9C27B0;
+      color: white;
+      border-radius: 5px;
+      text-align: center;
+      margin: 10px auto;
+      width: 200px;
+    }
+    
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      
+      section {
+        margin: 10px;
+        padding: 10px;
+      }
+    }
+    
+    .flip-card {
+      background-color: transparent;
+      width: 300px;
+      height: 200px;
+      perspective: 1000px;
+      margin: 20px auto;
+    }
+    
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+    
+    .flip-card-front {
+      background-color: #2196F3;
+      color: white;
+    }
+    
+    .flip-card-back {
+      background-color: #FF5722;
+      color: white;
+      transform: rotateY(180deg);
+    }
+    
+    .accordion {
+      background-color: #f4f4f9;
+      color: #111;
+      cursor: pointer;
+      padding: 15px;
+      width: 100%;
+      border: none;
+      text-align: left;
+      outline: none;
+      font-size: 16px;
+      transition: 0.4s;
+      border-radius: 5px;
+      margin: 5px 0;
+    }
+    
+    .active, .accordion:hover {
+      background-color: #e0e0e0;
+    }
+    
+    .panel {
+      padding: 0 15px;
+      background-color: white;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.2s ease-out;
+      border-radius: 0 0 5px 5px;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+    }
+    
+    .modal-content {
+      background-color: white;
+      margin: 15% auto;
+      padding: 20px;
+      border-radius: 8px;
+      width: 80%;
+      max-width: 500px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    
+    .close:hover {
+      color: black;
+    }
+    
+    .sticky-element {
+      position: sticky;
+      top: 0;
+      background: #4CAF50;
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+      z-index: 10;
+    }
+    
+    .overflow-example {
+      width: 200px;
+      height: 100px;
+      border: 1px solid #ccc;
+      margin: 10px 0;
+    }
+    
+    .text-flow {
+      width: 200px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    
+    .object-fit-container {
+      width: 200px;
+      height: 150px;
+      border: 1px solid #ccc;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+    
+    .object-fit-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .outline-example {
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+    }
+    
+    .outline-example:focus {
+      outline: 2px solid #4CAF50;
+      outline-offset: 2px;
+    }
+
+    .container-query-example {
+      container-type: inline-size;
+      container-name: card;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #f5f5f5;
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+
+    @container card (min-width: 400px) {
+      .card {
+        background: #e3f2fd;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Desarrollo de Aplicaciones Web</h1>
+    <p>BARRIOS TREJO CHRISTOPHER Y FLORES PÉREZ ISAÍAS</p>
+  </header>
+
+  <nav>
+    <a href="#introduccion">Introducción</a>
+    <a href="#html-basico">HTML Básico</a>
+    <a href="#css-basico">CSS Básico</a>
+    <a href="#html-avanzado">HTML Avanzado</a>
+    <a href="#css-intermedio">CSS Intermedio</a>
+    <a href="#flexbox">Flexbox</a>
+    <a href="#responsive">Responsive</a>
+    <a href="#grid">CSS Grid</a>
+    <a href="#animaciones">Animaciones</a>
+    <a href="#proyectos">Proyectos</a>
+  </nav>
+
+  <section id="introduccion">
+    <h2>Introducción al Desarrollo Web</h2>
+    <p>El desarrollo web moderno combina HTML, CSS y JavaScript para crear experiencias interactivas y atractivas para los usuarios.</p>
+    <div class="example">
+      <p><strong>Componentes principales:</strong></p>
+      <ul>
+        <li><strong>HTML:</strong> Estructura y contenido</li>
+        <li><strong>CSS:</strong> Estilo y presentación</li>
+        <li><strong>JavaScript:</strong> Interactividad y funcionalidad</li>
+      </ul>
+    </div>
+  </section>
+  
+  <section id="html-basico">
+    <h2>HTML Básico</h2>
+    <p>HTML (HyperText Markup Language) es el lenguaje estándar para crear páginas web. Define la estructura y el contenido de una página.</p>
+
+  <section id="estructura-etiqueta">
+    <h2>Estructura de una etiqueta</h2>
+    <p>Ejemplo con un párrafo sobre desarrollo web:</p>
+    <div class="example">
+      <pre>&lt;p&gt;HTML es el lenguaje de marcado estándar para páginas web&lt;/p&gt;</pre>
+      <p><strong>Resultado:</strong></p>
+      <p>HTML es el lenguaje de marcado estándar para páginas web</p>
+    </div>
+  </section>
+
+  <section id="estructura-pagina">
+    <h2>Estructura de una página WEB</h2>
+    <p>Así se vería una página básica:</p>
+    <div class="example">
+      <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Mi Aplicación Web&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Bienvenido&lt;/h1&gt;
+  &lt;p&gt;Esta es mi primera aplicación web&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    </div>
+  </section>
+
+  <section id="parrafos-encabezados">
+    <h2>Párrafos y encabezados</h2>
+    <h1>Tecnologías Web</h1>
+    <h2>Frontend</h2>
+    <p>HTML, CSS y JavaScript son los pilares del desarrollo frontend.</p>
+    <h2>Backend</h2>
+    <p>Node.js, Python y PHP son ejemplos de tecnologías backend.</p>
+  </section>
+
+  <section id="listas">
+    <h2>Listas</h2>
+    <p>Ejemplo de lista de tecnologías:</p>
+    <div class="example">
+      <ul>
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript ES6+</li>
+      </ul>
+
+      <ol>
+        <li>Planificación</li>
+        <li>Diseño</li>
+        <li>Desarrollo</li>
+        <li>Pruebas</li>
+        <li>Implementación</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="enlaces">
+    <h2>Enlaces</h2>
+    <p>Ejemplo de enlaces sobre desarrollo web:</p>
+    <div class="example">
+      <a href="https://tripleten.mx/blog/que-es-el-desarrollo-web/" target="_blank">¿Qué es el Desarrollo Web?</a><br>
+      <a href="#parrafos-encabezados">Ir a Tecnologías Web</a>
+    </div>
+  </section>
+
+  <section id="imagenes-rutas">
+    <h2>Imágenes y Rutas</h2>
+    <p>Representación de estructura web:</p>
+    <div class="example" style="text-align: center; padding: 20px; background: #f0f0f0; border-radius: 8px;">
+      <div style="display: inline-block; padding: 30px; background: #4CAF50; color: white; border-radius: 5px;">
+        <img src="https://www.topformacion.es/static/img/reports/report20190204063348w3qam7.jpg" alt="Desarrollo web" width="400">
+      </div>
+    </div>
+    <pre>&lt;img src="imagen.jpg" alt="Estructura de desarrollo web"&gt;</pre>
+  </section>
+
+  <section id="formularios">
+    <h2>Formularios</h2>
+    <p>Formulario de contacto para desarrolladores:</p>
+    <div class="example">
+      <form id="demoForm">
+        <label for="nombre">Tu nombre:</label>
+        <input id="nombre" name="nombre" type="text" placeholder="Escribe tu nombre" required>
+
+        <label for="email">Email:</label>
+        <input id="email" name="email" type="email" placeholder="tu@email.com" required>
+
+        <label for="tecnologia">Tecnología favorita:</label>
+        <select id="tecnologia" name="tecnologia">
+          <option value="frontend">Frontend</option>
+          <option value="backend">Backend</option>
+          <option value="fullstack">Full Stack</option>
+        </select>
+
+        <div style="margin-top:10px">
+          <button type="submit">Enviar</button>
+        </div>
+      </form>
+
+      <div id="resultado" style="margin-top:12px; background:#fff; padding:10px; border-radius:6px; border:1px dashed #ccc"></div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('demoForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value;
+      const email = document.getElementById('email').value;
+      const tecnologia = document.getElementById('tecnologia').value;
+      document.getElementById('resultado').innerHTML =
+        '<strong>Información recibida:</strong><br>'+
+        'Nombre: ' + nombre + '<br>'+
+        'Email: ' + email + '<br>'+
+        'Tecnología: ' + tecnologia;
+    });
+  </script>
+
+  <section id="css-basico">
+    <h2>CSS Básico</h2>
+
+    <h3>Introducción a CSS</h3>
+    <p><strong>Definición:</strong> CSS (Cascading Style Sheets) es un lenguaje de hojas de estilo utilizado para describir la presentación de documentos HTML. Controla el diseño, colores, fuentes y disposición visual de los elementos en una página web.</p>
+    <div class="example">
+      <pre>p { color: blue; }</pre>
+      <p style="color:blue">CSS permite dar estilo a nuestras páginas web.</p>
+    </div>
+
+    <h3>Selectores</h3>
+    <p><strong>Definición:</strong> Los selectores CSS son patrones que se utilizan para seleccionar los elementos HTML a los que se aplicarán los estilos. Pueden ser elementos HTML, clases, IDs, atributos o combinaciones de estos.</p>
+    <div class="example selector-ejemplo">
+      <pre>p { color: darkblue; }</pre>
+      <p>Este párrafo describe HTML.</p>
+      <p>Este otro describe CSS.</p>
+    </div>
+
+    <h3>Propiedades de texto y fuente</h3>
+    <p><strong>Definición:</strong> Las propiedades de texto y fuente en CSS controlan la apariencia del texto, incluyendo tamaño, estilo, peso, familia tipográfica, espaciado y decoración, permitiendo una presentación visual coherente y atractiva.</p>
+    <div class="example">
+      <pre>p { font-size: 1.4rem; font-style: italic; }</pre>
+      <p class="texto-fuente">El diseño web moderno es esencial para la experiencia de usuario.</p>
+    </div>
+
+    <h3>Tipografías externas</h3>
+    <p><strong>Definición:</strong> Las tipografías externas son fuentes que no están preinstaladas en el sistema del usuario, sino que se cargan desde servidores externos. Esto permite usar una amplia variedad de fuentes personalizadas en sitios web.</p>
+    <div class="example">
+      <pre>font-family: 'Courier New', monospace;</pre>
+      <p class="tipografia-externa">Texto con tipografía distinta: "El código debe ser legible y mantenible".</p>
+    </div>
+
+    <h3>Modelo de Caja</h3>
+    <p><strong>Definición:</strong> El modelo de caja en CSS es un concepto fundamental que describe cómo se representan visualmente todos los elementos HTML como cajas rectangulares compuestas por: contenido, padding, borde y margin.</p>
+    <div class="example">
+      <div style="width: 320px; border: 5px solid #333; padding: 20px; margin: 30px auto; background-color: #f0f0f0; text-align: center; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+          <p style="margin-bottom: 10px;">Este es un ejemplo del modelo de caja:</p>
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Modelo de caja" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+          <p style="margin-top: 10px;">Contenido dentro de padding, borde y margen.</p>
+      </div>
+    </div>
+
+    <h3>Relleno y Margen</h3>
+    <p><strong>Definición:</strong> El padding (relleno) es el espacio entre el contenido y el borde de un elemento, mientras que el margin (margen) es el espacio exterior entre el borde del elemento y otros elementos circundantes.</p>
+    <div class="example relleno-margen" style="text-align:center;">
+      <p><strong>Ejemplo con padding y margin alrededor:</strong></p>
+      <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Padding y margin" width="400">
+      <p>La caja tiene espacio interior (padding) y exterior (margin).</p>
+    </div>
+
+    <h3>Bordes</h3>
+    <p><strong>Definición:</strong> Los bordes en CSS son líneas que rodean el contenido y padding de un elemento. Se pueden personalizar en cuanto a estilo (sólido, punteado, etc.), grosor, color y radio de las esquinas.</p>
+    <div class="example bordes-ejemplo" style="text-align:center; border:6px dashed brown; border-radius:15px; padding:15px; background:#fff7e6;">
+      <p><strong>Ejemplo con un borde alrededor:</strong></p>
+      <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Aplicaciones web" width="400">
+      <p>Este borde punteado representa la huella visual de un contorno.</p>
+    </div>
+
+    <h3>Tamaño de caja</h3>
+    <p><strong>Definición:</strong> La propiedad box-sizing controla cómo se calcula el tamaño total de un elemento. Con 'border-box', el ancho y alto incluyen padding y borde, mientras que con 'content-box' solo incluyen el contenido.</p>
+    <div class="example" style="text-align:center;">
+      <div style="box-sizing:border-box; width:200px; padding:20px; border:5px solid red; background:#ffe; margin:0 auto; border-radius:12px;">
+        <p style="margin-top:10px;">Caja con <code>width=200px</code> <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Web app" width="200">incluyendo padding y borde.</p>
+      </div>
+    </div>
+
+    <h3>Colores</h3>
+    <p><strong>Definición:</strong> Los colores en CSS se pueden definir usando diferentes formatos: nombres de colores (red, blue), hexadecimal (#FF0000), RGB, RGBA (con transparencia), HSL y HSLA. Permiten personalizar fondos, textos y bordes.</p>
+    <div class="example color-fondo" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.8) 0%, rgba(118, 75, 162, 0.8) 100%), url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center; color: white; padding: 40px 20px; text-align: center;">
+      <p style="background: rgba(0,0,0,0.5); padding: 10px; border-radius: 5px;">Fondo con gradiente e imagen para aplicaciones web.</p>
+    </div>
+
+    <h3>Unidades</h3>
+    <p><strong>Definición:</strong> Las unidades en CSS definen el tamaño de los elementos y se dividen en absolutas (px, pt) y relativas (em, rem, %, vw, vh). Las unidades relativas son más flexibles para diseños responsivos.</p>
+    <div class="example">
+      <p class="unidad-px" style="font-size:16px; color: #A0522D;">Texto en 16px (Tamaño base)</p>
+      <p class="unidad-em" style="font-size:2em; color: #FFD700;">Texto en 2em (Títulos)</p>
+      <p class="unidad-rem" style="font-size:1.5rem; color: #808080;">Texto en 1.5rem (Subtítulos)</p>
+    </div>
+
+    <h3>Fondos, Gradientes y Sombras</h3>
+    <p><strong>Definición:</strong> Las propiedades de fondo permiten establecer colores, imágenes y gradientes como fondo de elementos. Las sombras (box-shadow y text-shadow) añenden profundidad y efectos visuales para crear interfaces más atractivas.</p>
+    <div class="example gradiente" style="background: linear-gradient(to right, rgba(79, 172, 254, 0.85) 0%, rgba(0, 242, 254, 0.85) 100%), url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center; color: white; padding: 40px 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.5); text-align: center; border-radius: 8px; font-weight: bold; text-shadow: 1px 1px 3px rgba(0,0,0,0.7);">
+      Fondo degradado moderno para interfaces de usuario
+    </div>
+  </section>
+
+  <section id="html-avanzado">
+    <h2>HTML Avanzado</h2>
+    <p>Conceptos y elementos más avanzados de HTML aplicados al desarrollo web.</p>
+
+    <h3>Metatags, Comentarios e Iconos</h3>
+    <p><strong>Definición:</strong> Los metatags proporcionan metadatos sobre el documento HTML, los comentarios permiten añadir notas para desarrolladores sin afectar la visualización, y los iconos (favicons) representan gráficamente el sitio web en pestañas y marcadores.</p>
+    <p>Los <strong>metatags</strong> permiten definir información sobre la página:</p>
+    <div class="example">
+      <pre>&lt;meta name="description" content="Aplicación web moderna"&gt;
+&lt;meta name="keywords" content="web, desarrollo, aplicaciones"&gt;
+&lt;!-- Esto es un comentario --&gt;
+&lt;link rel="icon" href="favicon.ico"&gt;</pre>
+    </div>
+
+    <h3>Textarea y Labels</h3>
+    <p><strong>Definición:</strong> El elemento textarea permite crear campos de texto multilínea para entradas extensas, mientras que las etiquetas label mejoran la accesibilidad asociando texto descriptivo con elementos de formulario.</p>
+    <div class="example">
+      <label for="comentario">Escribe tu comentario sobre desarrollo web:</label><br>
+      <textarea id="comentario" name="comentario" rows="4" cols="50" placeholder="Me gusta desarrollar con..."></textarea>
+    </div>
+
+    <h3>Select, Datalist y Option</h3>
+    <p><strong>Definición:</strong> Los elementos select, option y datalist crean listas desplegables y de autocompletado. Select ofrece opciones predefinidas, mientras que datalist permite búsqueda y entrada personalizada.</p>
+    <div class="example">
+      <label for="tecnologia-favorita">Elige tu tecnología favorita:</label>
+      <select id="tecnologia-favorita">
+        <option value="react">React</option>
+        <option value="vue">Vue.js</option>
+        <option value="angular">Angular</option>
+      </select>
+      <br><br>
+      <label for="otras-tecnologias">O escribe otra tecnología:</label>
+      <input list="tecnologias" id="otras-tecnologias">
+      <datalist id="tecnologias">
+        <option value="Svelte">
+        <option value="Next.js">
+        <option value="Nuxt.js">
+      </datalist>
+    </div>
+
+    <h3>Fieldset y Legend</h3>
+    <p><strong>Definición:</strong> Fieldset agrupa elementos de formulario relacionados visualmente, mientras que legend proporciona un título descriptivo para el grupo, mejorando la organización y accesibilidad de formularios complejos.</p>
+    <div class="example">
+      <fieldset>
+        <legend>Preferencias de desarrollo</legend>
+        <label><input type="checkbox" name="desarrollo_tipo" value="frontend"> Frontend</label><br>
+        <label><input type="checkbox" name="desarrollo_tipo" value="backend"> Backend</label>
+      </fieldset>
+    </div>
+
+    <h3>Details y Summary</h3>
+    <p><strong>Definición:</strong> Details crea un widget de contenido desplegable que puede mostrarse u ocultarse, y summary proporciona el título o resumen visible que controla la visualización del contenido adicional.</p>
+    <div class="example">
+      <details>
+        <summary>Más información sobre React</summary>
+        <div style="display: flex; align-items: flex-start; gap: 15px; margin-top: 10px;">
+          <p>React es una biblioteca de JavaScript para construir interfaces de usuario. Creada por Facebook, permite crear componentes reutilizables y manejar el estado de la aplicación de manera eficiente.</p>
+        </div>
+      </details>
+    </div>
+
+    <h3>Enlaces Avanzados</h3>
+    <p><strong>Definición:</strong> Los enlaces avanzados incluyen atributos como target, rel y title que controlan el comportamiento de apertura, relaciones de seguridad y texto informativo, mejorando la experiencia de usuario y seguridad.</p>
+    <div class="example">
+      <a href="https://www.esic.edu/rethink/tecnologia/que-son-las-aplicaciones-web-c" target="_blank" rel="noopener noreferrer" title="Apps Web">Aplicaciones web: qué son, tipos y ventajas</a>
+    </div>
+
+    <h3>Tablas</h3>
+    <p><strong>Definición:</strong> Las tablas organizan datos en filas y columnas usando elementos como table, tr (fila), th (encabezado) y td (celda). Son ideales para mostrar información tabular estructurada.</p>
+    <div class="example">
+      <table border="1" cellpadding="5" cellspacing="0">
+        <caption>Tecnologías Web</caption>
+        <tr>
+          <th>Tecnología</th>
+          <th>Tipo</th>
+        </tr>
+        <tr>
+          <td>React</td>
+          <td>Frontend</td>
+        </tr>
+        <tr>
+          <td>Node.js</td>
+          <td>Backend</td>
+        </tr>
+      </table>
+    </div>
+
+    <h3>Video</h3>
+    <p><strong>Definición:</strong> El elemento video y iframe permiten incrustar contenido multimedia en páginas web. Los iframes son especialmente útiles para integrar videos de plataformas como YouTube de manera responsive.</p>
+    <div class="video-container" style="max-width:600px; margin:0 auto;">
+      <iframe src="https://www.youtube.com/embed/BOVXMbwJA08" title="Video de desarrollo web" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%; height:315px; border-radius:10px;"></iframe>
+    </div>
+
+    <h3>Lazy Loading</h3>
+    <p><strong>Definición:</strong> El lazy loading es una técnica de optimización que retrasa la carga de recursos (como imágenes) hasta que son necesarios, mejorando el rendimiento inicial de la página y reduciendo el consumo de datos.</p>
+    <p>Cargar imágenes solo cuando son visibles:</p>
+    <div style="max-width:600px; margin:0 auto; border-radius:8px; overflow:hidden;">
+      <img src="https://fp.uoc.fje.edu/wp-content/uploads/2017/04/Los-tipos-de-aplicaciones-web-que-existen.jpg" alt="Hello Console - Yakov Fain" style="width:100%; display:block;" loading="lazy">
+    </div>
+
+    <h3>HTML Obsoleto</h3>
+    <p><strong>Definición:</strong> HTML obsoleto se refiere a elementos y atributos que han sido reemplazados por alternativas modernas y ya no son recomendados. Su uso puede causar problemas de compatibilidad y accesibilidad.</p>
+    <div class="example" style="text-align:center; background:#fff3e6; padding:15px; border-radius:10px;">
+      <p>Evitar etiquetas antiguas como <code>&lt;font&gt;</code> o <code>&lt;center&gt;</code>.</p>
+      <p style="font-family: Arial; color:red; text-align:center;">Ejemplo antiguo: "Desarrollo Web" con &lt;font&gt; y &lt;center&gt;!</p>
+      <p>Usa CSS moderno en lugar de estas etiquetas.</p>
+    </div>
+
+    <h3>HTML Semántico</h3>
+    <p><strong>Definición:</strong> El HTML semántico utiliza elementos que describen claramente su significado tanto para el navegador como para el desarrollador, mejorando la accesibilidad, SEO y mantenibilidad del código.</p>
+    <div class="example" style="background:#e6f7ff; padding:15px; border-radius:10px;">
+      <article>
+        <header>
+          <h4>Artículo sobre React</h4>
+        </header>
+        <p>React es una biblioteca poderosa para construir interfaces de usuario.</p>
+        <footer>Publicado por: Desarrollo Web</footer>
+      </article>
+
+      <section>
+        <h4>Sección sobre mejores prácticas</h4>
+        <p>Código limpio, testing y documentación para proyectos web.</p>
+      </section>
+    </div>
+
+    <h3>Accesibilidad WEB</h3>
+    <p><strong>Definición:</strong> La accesibilidad web se refiere a prácticas que hacen que los sitios web sean utilizables por personas con discapacidades. Incluye uso adecuado de atributos alt, labels, estructura semántica y navegación por teclado.</p>
+    <div class="example" style="background:#f0fff0; padding:15px; border-radius:10px;">
+      <p>Algunas buenas prácticas:</p>
+      <ul>
+        <li>Imágenes con <code>alt</code> descriptivo</li>
+        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Aplicaciones web modernas" width="400">
+        <li>Formularios con etiquetas <code>label</code> correctamente asociadas:</li>
+        <pre>&lt;label for="nombre"&gt;Tu nombre:&lt;/label&gt;
+&lt;input id="nombre" name="nombre"&gt;</pre>
+      </ul>
+    </div>
+  </section>
+
+  <section id="css-intermedio">
+    <h2>CSS Intermedio</h2>
+    
+    <h3>Selectores Avanzados</h3>
+    <p><strong>Definición:</strong> Los selectores avanzados permiten seleccionar elementos HTML de manera más específica y compleja. Incluyen selectores de hijos directos (>), hermanos adyacentes (+), hermanos generales (~), y selectores de atributo, proporcionando un control preciso sobre qué elementos estilizar.</p>
+    <div class="example">
+      <pre>div > p { color: darkred; }</pre>
+      <div>
+        <p>Este párrafo es hijo directo del div.</p>
+        <span><p>Este párrafo NO es hijo directo.</p></span>
+      </div>
+    </div>
+
+    <h3>Pseudoclases</h3>
+    <p><strong>Definición:</strong> Las pseudoclases son palabras clave que se añaden a los selectores para especificar un estado especial del elemento seleccionado. Por ejemplo, :hover para cuando el usuario pasa el cursor, :focus para elementos enfocados, o :nth-child() para elementos específicos en una secuencia.</p>
+    <div class="example">
+      <p>Pasa el mouse sobre el enlace:</p>
+      <a href="#" class="pseudo-hover">Enlace con efecto hover</a>
+      <pre>a:hover { color: orange; transform: scale(1.1); }</pre>
+    </div>
+
+    <h3>Pseudoelementos</h3>
+    <p><strong>Definición:</strong> Los pseudoelementos permiten estilizar partes específicas de un elemento. Se denotan con doble dos puntos (::) y pueden crear contenido virtual antes (::before) o después (::after) del contenido real, o estilizar la primera línea o letra de un texto.</p>
+    <div class="example">
+      <p class="pseudo-elemento">Texto con pseudoelementos</p>
+      <pre>p::before { content: "Antes - "; }
+p::after { content: " - Después"; }</pre>
+    </div>
+
+    <h3>Metodología BEM</h3>
+    <p><strong>Definición:</strong> BEM (Block, Element, Modifier) es una metodología de nomenclatura para clases CSS que promueve código mantenible y reutilizable. Divide la interfaz en Bloques independientes, Elementos que pertenecen a bloques, y Modificadores que alteran la apariencia o comportamiento.</p>
+    <div class="example">
+      <p>BEM mantiene clases claras y organizadas:</p>
+      <pre>.menu__item--activo { background: red; color: white; }</pre>
+      <div class="menu__item menu__item--activo">Elemento activo BEM</div>
+    </div>
+
+    <h3>Display</h3>
+    <p><strong>Definición:</strong> La propiedad display determina cómo un elemento es mostrado en el documento. Los valores principales incluyen block (ocupa todo el ancho disponible), inline (solo el espacio necesario), inline-block (como inline pero acepta dimensiones), y none (oculta el elemento).</p>
+    <div class="example">
+      <div style="display:inline-block; padding:10px; background:#ffd;">Inline-block</div>
+      <div style="display:block; padding:10px; background:#aaf; margin-top:5px;">Block</div>
+      <pre>div { display: block | inline-block | inline; }</pre>
+    </div>
+
+    <h3>Posiciones</h3>
+    <p><strong>Definición:</strong> La propiedad position controla cómo un elemento se posiciona en el documento. Los valores incluyen static (por defecto), relative (relativo a su posición normal), absolute (relativo al ancestro posicionado más cercano), fixed (relativo al viewport), y sticky (híbrido entre relative y fixed).</p>
+    <div class="example" style="position:relative; height:150px; background:#f0f0f0; border-radius:8px;">
+      <div style="position:absolute; top:10px; left:10px; padding:10px; background:#FFA420; color:white; border-radius:5px;">Absolute</div>
+      <div style="position:relative; top:20px; left:20px; padding:10px; background:#2196F3; color:white; border-radius:5px;">Relative</div>
+    </div>
+
+    <h3>Ventanas Modal</h3>
+    <p><strong>Definición:</strong> Las ventanas modales son componentes de interfaz que se superponen al contenido principal, requiriendo interacción del usuario antes de continuar. Se implementan con HTML, CSS y JavaScript, y son esenciales para confirmaciones, formularios y mensajes importantes sin cambiar de página.</p>
+    <div class="example">
+      <p>Las ventanas modales son componentes esenciales en aplicaciones web modernas para mostrar información importante sin navegar a otra página:</p>
+      <button id="modalBtn" style="padding:10px 20px; background:#2196F3; color:white; border:none; border-radius:5px; cursor:pointer;">Abrir Modal de Tecnologías Web</button>
+      
+      <div id="myModal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h3>Tecnologías Web Modernas</h3>
+          <p>Las ventanas modales son componentes UI esenciales en frameworks como React, Vue y Angular. Permiten mostrar información contextual sin interrumpir el flujo principal de la aplicación.</p>
+          <p><strong>Usos comunes:</strong> Formularios de contacto, confirmaciones, galerías de imágenes y mensajes importantes.</p>
+        </div>
+      </div>
+      
+      <pre>&lt;div class="modal"&gt;
+  &lt;div class="modal-content"&gt;
+    &lt;span class="close"&gt;&times;&lt;/span&gt;
+    &lt;h3&gt;Tecnologías Web&lt;/h3&gt;
+    &lt;p&gt;Información sobre desarrollo web&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+    </div>
+
+    <h3>Posición Fixed y Sticky</h3>
+    <p><strong>Definición:</strong> Fixed posiciona un elemento relativamente al viewport, permaneciendo fijo durante el scroll. Sticky es un híbrido que alterna entre relative y fixed según la posición de scroll, ideal para elementos que deben permanecer visibles pero no siempre fijos.</p>
+    <div class="example">
+      <p><strong>Fixed:</strong> Se posiciona respecto a la ventana del navegador, ideal para elementos de navegación persistentes.</p>
+      <p><strong>Sticky:</strong> Cambia entre relative y fixed según el scroll, perfecto para headers y menús que deben seguir al usuario.</p>
+      
+      <div style="height: 200px; overflow-y: scroll; border: 1px solid #ccc; padding: 10px; position: relative;">
+        <div style="position: sticky; top: 0; background: #FF5722; color: white; padding: 10px; border-radius: 5px;">Menú Sticky - Tecnologías Web (se mantiene al hacer scroll)</div>
+        
+        <p style="margin-top: 10px;">Contenido sobre desarrollo web...</p>
+        <p>HTML5 proporciona estructura semántica para aplicaciones modernas.</p>
+        <p>CSS3 permite crear diseños responsivos y atractivos.</p>
+        <p>JavaScript añade interactividad y lógica de negocio.</p>
+        <p>React, Vue y Angular son frameworks populares para desarrollo frontend.</p>
+        <p>Node.js permite ejecutar JavaScript en el servidor.</p>
+      </div>
+      
+      <pre>/* Fixed - Para elementos de navegación */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* Sticky - Para headers que siguen al usuario */
+.header {
+  position: sticky;
+  top: 0;
+}</pre>
+    </div>
+
+    <h3>Transiciones</h3>
+    <p><strong>Definición:</strong> Las transiciones CSS permiten cambiar valores de propiedades de forma suave durante un período de tiempo determinado. Controlan la animación entre dos estados usando propiedades como transition-property, transition-duration, transition-timing-function y transition-delay.</p>
+    <div class="example">
+      <button id="btnTrans" style="padding:10px 20px; background:#ff9800; border:none; color:white; border-radius:6px; font-weight:bold; transition: all 0.5s; font-size:1rem; cursor:pointer;">Botón con transición suave</button>
+      <pre>button { 
+  transition: all 0.5s; 
+  background: #ff9800;
+}
+button:hover {
+  background: #4caf50;
+  transform: scale(1.1);
+}</pre>
+    </div>
+
+    <h3>Desbordamiento (overflow)</h3>
+    <p><strong>Definición:</strong> La propiedad overflow controla qué sucede cuando el contenido excede el tamaño de su contenedor. Los valores incluyen visible (muestra todo el contenido), hidden (oculta el exceso), scroll (siempre muestra barras de desplazamiento), y auto (muestra barras solo cuando es necesario).</p>
+    <div class="example">
+      <p>Controla cómo se maneja el contenido que excede el tamaño del contenedor en interfaces web:</p>
+      
+      <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+        <div>
+          <p><strong>overflow: visible</strong></p>
+          <div class="overflow-example" style="overflow: visible;">
+            <p>Este texto sobre tecnologías web es muy largo y se desborda del contenedor porque overflow está configurado como visible, mostrando todo el contenido sin restricciones.</p>
+          </div>
+        </div>
+        
+        <div>
+          <p><strong>overflow: hidden</strong></p>
+          <div class="overflow-example" style="overflow: hidden;">
+            <p>Este texto sobre frameworks JavaScript es muy largo y se oculta cuando excede el contenedor, útil para mantener el diseño limpio en aplicaciones web.</p>
+          </div>
+        </div>
+        
+        <div>
+          <p><strong>overflow: scroll</strong></p>
+          <div class="overflow-example" style="overflow: scroll;">
+            <p>Este contenido sobre desarrollo frontend muestra barras de scroll cuando excede el contenedor, permitiendo acceder a toda la información de manera organizada.</p>
+          </div>
+        </div>
+      </div>
+      
+      <pre>.contenedor {
+  overflow: visible; /* Muestra todo el contenido */
+  overflow: hidden;  /* Oculta el exceso */
+  overflow: scroll;  /* Siempre muestra scroll */
+  overflow: auto;    /* Scroll solo cuando es necesario */
+}</pre>
+    </div>
+
+    <h3>Control de flujo del texto</h3>
+    <p><strong>Definición:</strong> Las propiedades de control de flujo de texto incluyen white-space (controla espacios en blanco y saltos de línea), word-break (define cómo romper palabras), y text-overflow (especifica cómo mostrar texto desbordado). Son esenciales para layouts de texto responsivos.</p>
+    <div class="example">
+      <p>Propiedades CSS para controlar cómo fluye y se presenta el texto en interfaces web:</p>
+      
+      <div style="display: flex; flex-direction: column; gap: 15px;">
+        <div>
+          <p><strong>white-space: nowrap</strong></p>
+          <div class="text-flow" style="white-space: nowrap;">HTML5-CSS3-JavaScript-React-Vue-Angular-Node.js-Express-MongoDB</div>
+        </div>
+        
+        <div>
+          <p><strong>word-break: break-all</strong></p>
+          <div class="text-flow" style="word-break: break-all;">ReactJavaScriptVueAngularSvelteSolid.jsQwikAstro</div>
+        </div>
+        
+        <div>
+          <p><strong>text-overflow: ellipsis</strong></p>
+          <div class="text-flow" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Las tecnologías web modernas incluyen HTML5, CSS3, JavaScript, React, Vue, Angular, Node.js y muchas más herramientas para el desarrollo frontend y backend.</div>
+        </div>
+      </div>
+      
+      <pre>/* Evita el salto de línea en nombres de tecnologías */
+.tech-list {
+  white-space: nowrap;
+}
+
+/* Rompe palabras largas de frameworks */
+.framework-name {
+  word-break: break-all;
+}
+
+/* Muestra ... cuando la descripción es muy larga */
+.description {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}</pre>
+    </div>
+
+    <h3>Object fit y Object position</h3>
+    <p><strong>Definición:</strong> object-fit controla cómo una imagen o video se ajusta a su contenedor, con valores como contain (mantiene proporción), cover (llena el contenedor recortando), y fill (estira). object-position define la alineación del contenido dentro del contenedor.</p>
+    <div class="example">
+      <p>Controla cómo se ajustan y posicionan las imágenes de tecnologías web en sus contenedores:</p>
+      
+      <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+        <div>
+          <p><strong>object-fit: contain</strong></p>
+          <div class="object-fit-container">
+            <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" class="object-fit-img" style="object-fit: contain; background: #f0f0f0;">
+          </div>
+          <p>Mantiene la proporción, mostrando toda la imagen</p>
+        </div>
+        
+        <div>
+          <p><strong>object-fit: cover</strong></p>
+          <div class="object-fit-container">
+            <img src="https://tekla.io/wp-content/uploads/2022/03/Recurso1.png" class="object-fit-img" style="object-fit: cover;">
+          </div>
+          <p>Llena el contenedor, recortando si es necesario</p>
+        </div>
+        
+        <div>
+          <p><strong>object-fit: fill</strong></p>
+          <div class="object-fit-container">
+            <img src="https://codersfree.nyc3.cdn.digitaloceanspaces.com/posts/que-hace-un-desarrollador-web.jpg" class="object-fit-img" style="object-fit: fill;">
+          </div>
+          <p>Estira la imagen para llenar el contenedor</p>
+        </div>
+      </div>
+      
+      <pre>img {
+  object-fit: contain;  /* Mantiene proporción */
+  object-fit: cover;    /* Recorta para llenar */
+  object-fit: fill;     /* Estira sin mantener proporción */
+  object-position: center top; /* Controla la posición */
+}</pre>
+    </div>
+
+    <h3>Contorno (outline)</h3>
+    <p><strong>Definición:</strong> El outline es una línea que se dibuja alrededor de elementos (fuera del borde) para indicar enfoque. Es crucial para accesibilidad ya que ayuda a usuarios de teclado a navegar. A diferencia del borde, outline no afecta el layout y no ocupa espacio.</p>
+    <div class="example">
+      <p>El outline es una línea que se dibuja alrededor de los elementos interactivos, crucial para accesibilidad web:</p>
+      
+      <div style="display: flex; flex-direction: column; gap: 15px;">
+        <div>
+          <p><strong>Outline para inputs</strong></p>
+          <input type="text" class="outline-example" placeholder="Escribe tu tecnología favorita" style="outline: 2px solid #4CAF50;">
+          <p>Outline visible para mejor accesibilidad</p>
+        </div>
+        
+        <div>
+          <p><strong>Outline con offset</strong></p>
+          <button class="outline-example" style="outline: 2px dashed #FF5722; outline-offset: 5px;">Botón de acción</button>
+          <p>Outline con espacio adicional alrededor</p>
+        </div>
+        
+        <div>
+          <p><strong>Sin outline (no recomendado)</strong></p>
+          <button style="padding: 10px; border: 1px solid #ccc; outline: none;">Botón sin outline</button>
+          <p>Dificulta la navegación con teclado</p>
+        </div>
+      </div>
+      
+      <pre>/* Outline para elementos enfocados */
+input:focus, button:focus {
+  outline: 2px solid #4CAF50;
+  outline-offset: 2px;
+}
+
+/* Outline personalizado */
+.custom-outline:focus {
+  outline: 2px dashed #FF5722;
+  outline-offset: 5px;
+}</pre>
+    </div>
+  <script>
+      const btnTrans = document.getElementById('btnTrans');
+      btnTrans.addEventListener('mouseenter', e => {
+        e.target.style.background = '#4caf50';
+        e.target.style.transform = 'scale(1.1)';
+      });
+      btnTrans.addEventListener('mouseleave', e => {
+        e.target.style.background = '#ff9800';
+        e.target.style.transform = 'scale(1)';
+      });
+
+      const modal = document.getElementById("myModal");
+      const btn = document.getElementById("modalBtn");
+      const span = document.getElementsByClassName("close")[0];
+
+      btn.onclick = function() {
+        modal.style.display = "block";
+      }
+
+      span.onclick = function() {
+        modal.style.display = "none";
+      }
+
+      window.onclick = function(event) {
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
+      }
+    </script>
+  </section>
+
+  <section id="flexbox">
+    <h2>CSS Flexbox</h2>
+
+    <h3>Introducción a Flexbox</h3>
+    <div class="example">
+      <p>Flexbox facilita la distribución de elementos en aplicaciones web modernas:</p>
+      <div class="flex-container">
+        <div class="flex-item" style="background:#ffd54f">HTML</div>
+        <div class="flex-item" style="background:#ff8a65">CSS</div>
+        <div class="flex-item" style="background:#64b5f6">JS</div>
+      </div>
+    </div>
+
+    <h3>Flex Direction</h3>
+    <div class="example">
+      <div class="flex-container" style="flex-direction: column;">
+        <div class="flex-item" style="background:#ffd54f">Elemento 1</div>
+        <div class="flex-item" style="background:#ff8a65">Elemento 2</div>
+        <div class="flex-item" style="background:#81c784">Elemento 3</div>
+      </div>
+    </div>
+
+    <h3>Alineación</h3>
+    <div class="example">
+      <div class="flex-container" style="justify-content: space-between; align-items: center; height: 100px;">
+        <div class="flex-item" style="background:#ffd54f">Izquierda</div>
+        <div class="flex-item" style="background:#ff8a65">Centro</div>
+        <div class="flex-item" style="background:#64b5f6">Derecha</div>
+      </div>
+    </div>
+
+    <h3>Flex Direction, Flex Wrap y Flex Flow</h3>
+    <div class="example" style="text-align:center;">
+      <p>Distribución en fila o columna y control de salto de línea.</p>
+      <div style="display:flex; flex-direction:row; flex-wrap:wrap; gap:10px; background:#f0f8ff; padding:10px; border-radius:8px; max-width:400px; margin:auto;">
+        <div style="background:#ffd54f; padding:10px; border-radius:5px;">HTML5</div>
+        <div style="background:#ff8a65; padding:10px; border-radius:5px;">CSS3</div>
+        <div style="background:#81c784; padding:10px; border-radius:5px;">JavaScript</div>
+        <div style="background:#64b5f6; padding:10px; border-radius:5px;">React</div>
+        <div style="background:#ba68c8; padding:10px; border-radius:5px;">Vue.js</div>
+      </div>
+      <pre>flex-direction: row | column; flex-wrap: wrap | nowrap;</pre>
+    </div>
+
+    <h3>Alineación en los ejes</h3>
+    <div class="example">
+      <p>Justifica y alinea elementos de distintas tecnologías en los ejes X y Y.</p>
+      <div style="display:flex; justify-content:space-around; align-items:center; height:120px; background:#f0fff0; border-radius:8px;">
+        <div style="background:#ffcccb; padding:10px; border-radius:5px;">Frontend</div>
+        <div style="background:#ffd54f; padding:10px; border-radius:5px;">Backend</div>
+        <div style="background:#81c784; padding:10px; border-radius:5px;">Full Stack</div>
+      </div>
+      <pre>justify-content: space-around; align-items: center;</pre>
+    </div>
+
+    <h3>Order</h3>
+    <div class="example">
+      <p>Controla el orden visual de las tecnologías:</p>
+      <div style="display:flex; gap:10px; background:#fff0f5; padding:10px; border-radius:8px;">
+        <div style="order:3; background:#ffd54f; padding:10px; border-radius:5px;">HTML</div>
+        <div style="order:1; background:#ff8a65; padding:10px; border-radius:5px;">CSS</div>
+        <div style="order:2; background:#81c784; padding:10px; border-radius:5px;">JavaScript</div>
+      </div>
+      <pre>order: número;</pre>
+    </div>
+
+    <h3>Flex Basis, Shrink y Grow</h3>
+    <div class="example">
+      <p>Controla el tamaño de los elementos según el espacio disponible:</p>
+      <div style="display:flex; gap:10px; background:#e0f7fa; padding:10px; border-radius:8px;">
+        <div style="flex:1 1 100px; background:#ffd54f; padding:10px; border-radius:5px;">HTML</div>
+        <div style="flex:2 1 50px; background:#ff8a65; padding:10px; border-radius:5px;">CSS</div>
+        <div style="flex:1 2 80px; background:#81c784; padding:10px; border-radius:5px;">JS</div>
+      </div>
+      <pre>flex: grow shrink basis;</pre>
+    </div>
+
+    <h3>Align Self</h3>
+    <div class="example">
+      <p>Controla la alineación individual de cada tecnología:</p>
+      <div style="display:flex; align-items:flex-start; gap:10px; height:120px; background:#fff8e1; padding:10px; border-radius:8px;">
+        <div style="align-self:flex-end; background:#ffd54f; padding:10px; border-radius:5px;">HTML</div>
+        <div style="align-self:center; background:#ff8a65; padding:10px; border-radius:5px;">CSS</div>
+        <div style="align-self:flex-start; background:#81c784; padding:10px; border-radius:5px;">JS</div>
+      </div>
+      <pre>align-self: flex-start | center | flex-end;</pre>
+    </div>
+
+    <h3>Layout con Flexbox</h3>
+    <div class="example">
+      <p>Ejemplo de layout completo usando Flexbox con varias tecnologías web:</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; background:#f3e5f5; padding:10px; border-radius:8px;">
+        <div style="flex:1 1 150px; background:#ffd54f; padding:10px; border-radius:5px;">HTML5</div>
+        <div style="flex:1 1 150px; background:#ff8a65; padding:10px; border-radius:5px;">CSS3</div>
+        <div style="flex:1 1 150px; background:#81c784; padding:10px; border-radius:5px;">JavaScript</div>
+        <div style="flex:1 1 150px; background:#64b5f6; padding:10px; border-radius:5px;">React</div>
+        <div style="flex:1 1 150px; background:#ba68c8; padding:10px; border-radius:5px;">Node.js</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="responsive">
+    <h2>Diseño Responsive</h2>
+
+    <h3>Media Queries</h3>
+    <div class="example">
+      <p class="media-demo">Este texto cambia en pantallas pequeñas para adaptarse a dispositivos móviles</p>
+      <pre>@media (max-width: 768px) {
+  .media-demo { 
+    font-size: 14px; 
+    color: #2196F3;
+  }
+}</pre>
+    </div>
+
+    <h3>Bloques y Multimedia Flexible</h3>
+    <div class="example" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+      <div style="flex:1 1 200px; background:#ffe0b2; padding:10px; border-radius:5px;">
+        <img src="https://dc722jrlp2zu8.cloudfront.net/media/uploads/2020/09/24/coded-stuff-on-screen-cd9pqjh_redimensionar.jpg" alt="Frontend Development" style="width:100%; height:150px; object-fit:cover; border-radius:5px;">
+        <p><strong>Desarrollo Frontend</strong></p>
+        <p>HTML, CSS y JavaScript para interfaces de usuario modernas y responsivas.</p>
+      </div>
+      
+      <div style="flex:1 1 250px; background:#b2dfdb; padding:10px; border-radius:5px;">
+        <img src="https://unirfp.unir.net/wp-content/uploads/sites/23/2022/07/cC3B3digo-html-web.jpg_s1024x1024wisk20c60r0fwONZzmr-iVKjqctwokCcYLWLs_16Iv09kTxu1M.jpg" alt="Backend Development" style="width:100%; height:150px; object-fit:cover; border-radius:5px;">
+        <p><strong>Desarrollo Backend</strong></p>
+        <p>Node.js, Python, PHP y bases de datos para la lógica del servidor.</p>
+      </div>
+      
+      <div style="flex:1 1 300px; background:#f48fb1; padding:10px; border-radius:5px;">
+        <img src="https://media.graphassets.com/yLpQhR5RNua85oeZHTe4" alt="Full Stack Development" style="width:100%; height:150px; object-fit:cover; border-radius:5px;">
+        <p><strong>Full Stack</strong></p>
+        <p>Combinación de tecnologías frontend y backend para aplicaciones completas.</p>
+      </div>
+    </div>
+
+    <h3>Atributos SRCSET y SIZES</h3>
+<p>Permiten mostrar imágenes optimizadas según tamaño de pantalla en aplicaciones web:</p>
+<div class="example">
+  <img src="https://amarilio.com.mx/wp-content/uploads/2021/02/Que-y-para-que-sirve-una-aplicacion-web-para-negocios-Mexico-Agencia-de-Marketing-Digital-Amarilio.jpg" srcset="https://amarilio.com.mx/wp-content/uploads/2021/02/Que-y-para-que-sirve-una-aplicacion-web-para-negocios-Mexico-Agencia-de-Marketing-Digital-Amarilio.jpg?w=300 300w, https://amarilio.com.mx/wp-content/uploads/2021/02/Que-y-para-que-sirve-una-aplicacion-web-para-negocios-Mexico-Agencia-de-Marketing-Digital-Amarilio.jpg?w=600 600w, https://amarilio.com.mx/wp-content/uploads/2021/02/Que-y-para-que-sirve-una-aplicacion-web-para-negocios-Mexico-Agencia-de-Marketing-Digital-Amarilio.jpg?w=900 900w" sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 33vw" alt="Aplicaciones web para negocios" style="width: 100%; height: auto; border-radius: 8px;">
+  <p style="text-align: center; margin-top: 10px; font-size: 0.9rem; color: #666;">Imagen responsive que carga diferentes tamaños según el viewport para optimizar el rendimiento</p>
+</div>
+
+<h3>Picture, Source y Media</h3>
+<p>Permite cambiar la imagen según condiciones de media query para diferentes dispositivos:</p>
+<div class="example">
+  <picture>
+    <source media="(max-width: 768px)" srcset="https://isvisoft.com/wp-content/uploads/Desarrollo-aplicaciones-mockup.jpg?w=400&h=300&fit=crop">
+    <source media="(max-width: 1024px)" srcset="https://isvisoft.com/wp-content/uploads/Desarrollo-aplicaciones-mockup.jpg?w=600&h=400&fit=crop">
+    <source media="(min-width: 1025px)" srcset="https://isvisoft.com/wp-content/uploads/Desarrollo-aplicaciones-mockup.jpg?w=800&h=500&fit=crop">
+    <img src="https://isvisoft.com/wp-content/uploads/Desarrollo-aplicaciones-mockup.jpg" alt="Desarrollo de aplicaciones web" style="width: 100%; height: auto; border-radius: 8px;">
+  </picture>
+  <p style="text-align: center; margin-top: 10px; font-size: 0.9rem; color: #666;">Cambia el tamaño de la ventana para ver diferentes imágenes optimizadas para cada dispositivo</p>
+</div>
+
+    <h3>Holy Grail con Flexbox</h3>
+    <p>Layout clásico con header, sidebar, main content y footer usando Flexbox para aplicaciones web:</p>
+    <div style="display:flex; flex-wrap:wrap; background:#e1bee7; padding:10px; border-radius:8px;">
+      <header style="flex:1 1 100%; background:#ffd54f; padding:10px; border-radius:5px;">Header - Aplicación Web</header>
+      <aside style="flex:1 1 200px; background:#ff8a65; padding:10px; border-radius:5px;">Sidebar - Navegación</aside>
+      <main style="flex:3 1 400px; background:#81c784; padding:10px; border-radius:5px;">Contenido Principal - Tecnologías Web</main>
+      <footer style="flex:1 1 100%; background:#64b5f6; padding:10px; border-radius:5px;">Footer - Desarrollo Web © 2024</footer>
+    </div>
+
+    <h3>Mobile First</h3>
+    <p>Estilos base para móvil, luego se agregan mejoras para pantallas grandes en desarrollo web:</p>
+    <div class="example" style="padding:10px; border:1px solid #ccc; border-radius:5px;">
+      <p class="mobile-demo">Diseño pensado primero para móviles - Tecnologías adaptativas</p>
+    </div>
+
+    <h3>Feature Queries</h3>
+    <p>Permiten aplicar estilos solo si el navegador soporta ciertas características CSS:</p>
+    <div class="example" style="padding:10px; border:1px solid #ccc; border-radius:5px;">
+      <p class="feature-demo">Este diseño se ve mejor si CSS Grid está soportado</p>
+    </div>
+
+    <h3>Container Queries</h3>
+    <p>Las Container Queries permiten aplicar estilos basados en el tamaño de un contenedor padre, no solo del viewport:</p>
+    <div class="example">
+      <div class="container-query-example">
+        <div class="card">
+          <img src="https://developer.mozilla.org/en-US/blog/getting-started-with-css-container-queries/container-queries-01.webp" alt="CSS Container Queries" style="width:100%; height:90%; border-radius:5px;">
+          <div>
+            <h4>Container Queries en CSS</h4>
+            <p>Las container queries son una característica moderna de CSS que permite aplicar estilos basados en el tamaño del contenedor padre, no solo del viewport. Esto es especialmente útil para componentes reutilizables en aplicaciones web.</p>
+          </div>
+        </div>
+      </div>
+      
+      <pre>@container card (min-width: 400px) {
+  .card {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1rem;
+    background: #e3f2fd;
+  }
+}</pre>
+      
+      <p><strong>Ventajas de Container Queries:</strong></p>
+      <ul>
+        <li>Componentes verdaderamente reutilizables</li>
+        <li>Independencia del contexto de layout</li>
+        <li>Mejor adaptabilidad en diseños complejos</li>
+        <li>Compatibilidad con componentes modernos de frameworks</li>
+      </ul>
+    </div>
+  </section>
+
+<section id="grid">
+    <h2>CSS Grid</h2>
+
+    <h3>Grid Básico</h3>
+    <p><strong>Definición:</strong> CSS Grid es un sistema de diseño bidimensional que permite crear layouts complejos mediante filas y columnas. Proporciona un control preciso sobre la disposición de elementos en una página web, superando las limitaciones de otros métodos de diseño.</p>
+    <div class="example">
+      <div class="grid-container" style="grid-template-columns: 1fr 1fr 1fr;">
+        <div class="grid-item">Área 1</div>
+        <div class="grid-item">Área 2</div>
+        <div class="grid-item">Área 3</div>
+      </div>
+    </div>
+
+    <h3>Grid Areas</h3>
+    <p><strong>Definición:</strong> Las Grid Areas permiten definir áreas con nombre dentro del contenedor grid, facilitando la creación de layouts complejos mediante la asignación de nombres a secciones específicas. Esto hace el código más legible y mantenible.</p>
+    <div class="example">
+      <div style="display: grid; grid-template-areas: 'header header' 'sidebar main' 'footer footer'; grid-gap: 10px; height: 200px;">
+        <div style="grid-area: header; background: #ff6b6b; padding: 10px; border-radius: 5px;">Header</div>
+        <div style="grid-area: sidebar; background: #4ecdc4; padding: 10px; border-radius: 5px;">Sidebar</div>
+        <div style="grid-area: main; background: #45b7d1; padding: 10px; border-radius: 5px;">Main</div>
+        <div style="grid-area: footer; background: #96ceb4; padding: 10px; border-radius: 5px;">Footer</div>
+      </div>
+    </div>
+
+    <h3>CSS GRID - Ejemplo de Galería de Tecnologías</h3>
+    <p><strong>Definición:</strong> Las funciones repeat() y minmax() en CSS Grid permiten crear layouts responsivos automáticamente. repeat(auto-fit, minmax()) ajusta el número de columnas según el espacio disponible, creando diseños fluidos sin media queries.</p>
+    <div class="grid-container" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+      <div class="grid-item" style="display:flex; flex-direction:column; align-items:center;">
+        <div style="font-size:2em; margin-bottom:10px;">HTML5</div>
+        <p>HTML5</p>
+      </div>
+      <div class="grid-item" style="display:flex; flex-direction:column; align-items:center;">
+        <div style="font-size:2em; margin-bottom:10px;">CSS3</div>
+        <p>CSS3</p>
+      </div>
+      <div class="grid-item" style="display:flex; flex-direction:column; align-items:center;">
+        <div style="font-size:2em; margin-bottom:10px;">JS</div>
+        <p>JavaScript</p>
+      </div>
+      <div class="grid-item" style="display:flex; flex-direction:column; align-items:center;">
+        <div style="font-size:2em; margin-bottom:10px;">React</div>
+        <p>React</p>
+      </div>
+    </div>
+
+    <h3>CSS GRID - Layout con Áreas</h3>
+    <p><strong>Definición:</strong> Los layouts con áreas nombradas en CSS Grid permiten crear estructuras de página complejas de manera intuitiva. Cada elemento se posiciona usando nombres de áreas definidos en grid-template-areas, facilitando la reorganización visual del diseño.</p>
+    <div class="grid-layout" style="display: grid; grid-template-areas: 'header header' 'sidebar main' 'footer footer'; grid-gap: 10px;">
+      <div class="header" style="grid-area: header; background: #f7b58d; padding: 15px; border-radius:5px;">Header - Desarrollo Web</div>
+      <div class="sidebar" style="grid-area: sidebar; background: #ffdcb5; padding: 15px; border-radius:5px;">Sidebar - Navegación</div>
+      <div class="main" style="grid-area: main; background: #ffe0b2; padding: 15px; border-radius:5px;">Main - Contenido Principal</div>
+      <div class="footer" style="grid-area: footer; background: #f7b58d; padding: 15px; border-radius:5px;">Footer - Información</div>
+    </div>
+  </section>
+
+<section id="animaciones">
+    <h2>Animaciones CSS</h2>
+
+    <h3>Animaciones Básicas</h3>
+    <p><strong>Definición:</strong> Las animaciones CSS permiten crear transiciones y movimientos suaves entre diferentes estados de estilo. Se definen usando @keyframes para especificar los pasos de la animación y la propiedad animation para aplicarla a elementos, permitiendo crear efectos visuales dinámicos sin JavaScript.</p>
+    <div class="example">
+      <div class="animated-element">Elemento Animado</div>
+    </div>
+
+    <h3>Transiciones</h3>
+    <p><strong>Definición:</strong> Las transiciones CSS permiten cambiar los valores de las propiedades de forma gradual durante un período de tiempo específico. Se controlan con transition-property, transition-duration, transition-timing-function y transition-delay, creando efectos suaves al cambiar estados como :hover o :focus.</p>
+    <div class="example">
+      <div style="width: 100px; height: 100px; background: #ff5722; transition: all 0.3s ease; border-radius: 8px; cursor: pointer;" onmouseover="this.style.transform='rotate(45deg) scale(1.2)'" onmouseout="this.style.transform='rotate(0deg) scale(1)'"></div>
+    </div>
+
+    <h3>Botones Animados y Efecto Typewriter</h3>
+    <p><strong>Definición:</strong> Los botones animados utilizan transiciones para crear feedback visual al interactuar, mejorando la experiencia de usuario. El efecto typewriter simula la escritura mecánica de una máquina de escribir usando animaciones paso a paso con @keyframes, creando un efecto visual atractivo para mostrar texto.</p>
+    <div class="example" style="display:flex; flex-direction:column; gap:15px; align-items:flex-start;">
+      <input type="text" id="techInput" placeholder="Escribe una tecnología aquí" style="padding:8px 12px; font-size:1em; border-radius:5px; border:1px solid #ccc; width:250px;">
+      <p id="techOutput" class="typewriter" style="font-size:1.5em; margin:0;"></p>
+      <div>
+        <button class="btn-transicion" style="padding:10px 20px; margin-right:10px; border-radius:5px; border:none; background:#ffcc00; cursor:pointer; transition:0.3s;">Aprender más</button>
+        <button class="btn-transicion" style="padding:10px 20px; border-radius:5px; border:none; background:#ff9900; cursor:pointer; transition:0.3s;">Practicar ahora</button>
+      </div>
+    </div>
+
+    <h3>Animaciones basadas en Scroll</h3>
+    <p><strong>Definición:</strong> Las animaciones basadas en scroll se activan cuando el usuario desplaza la página, permitiendo crear efectos de aparición, desvanecimiento o movimiento sincronizados con la posición del viewport. Se implementan combinando CSS con JavaScript para detectar la posición de scroll y aplicar clases animadas.</p>
+    <p>Mini-ejercicio: Elementos aparecen al hacer scroll</p>
+    <div class="example">
+      <div class="scroll-element" style="width:150px; height:100px; background:#ff6b6b; margin:10px; border-radius:5px; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold;">HTML5</div>
+      <div class="scroll-element" style="width:150px; height:100px; background:#4ecdc4; margin:10px; border-radius:5px; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold;">CSS3</div>
+      <div class="scroll-element" style="width:150px; height:100px; background:#45b7d1; margin:10px; border-radius:5px; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold;">JavaScript</div>
+    </div>
+
+    <h3>Animación con Rango</h3>
+    <p><strong>Definición:</strong> Las animaciones controladas por rango utilizan elementos input type="range" para permitir al usuario controlar interactivamente propiedades CSS como tamaño, rotación, opacidad o posición. Combinan HTML, CSS y JavaScript para crear experiencias interactivas donde el usuario modifica parámetros visuales en tiempo real.</p>
+    <p>Mini-ejercicio: Ajusta el tamaño de la imagen con el deslizador</p>
+    <div class="example" style="text-align:center;">
+        <img id="rangeElement" src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Desarrollo Web" style="width:150px; height:150px; border-radius:8px; margin:20px auto; transition: transform 0.3s ease; object-fit: cover;">
+        <br>
+        <input type="range" id="techRange" min="0" max="100" value="0" style="width:200px;">
+    </div>
+  </section>
+
+<section id="proyectos">
+    <h2>Proyectos Finales</h2>
+
+    <h3>Flip Card</h3>
+    <p><strong>Definición:</strong> Las Flip Cards son componentes interactivos que rotan para mostrar contenido diferente en el frente y en el reverso. Se implementan usando transformaciones CSS 3D y transiciones, creando efectos visuales atractivos para mostrar información adicional o detalles de productos, servicios o tecnologías.</p>
+    <div class="example">
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <h3>Frontend</h3>
+            <p>Pasa el mouse</p>
+          </div>
+          <div class="flip-card-back">
+            <h3>Tecnologías</h3>
+            <p>HTML, CSS, JavaScript</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Menú Acordeón</h3>
+    <p><strong>Definición:</strong> Los menús acordeón son componentes de interfaz que permiten mostrar u ocultar contenido de manera organizada. Solo una sección permanece abierta a la vez, optimizando el espacio y mejorando la experiencia de usuario al presentar información categorizada de forma compacta y accesible.</p>
+    <div class="example">
+      <button class="accordion">Sección 1 - HTML</button>
+      <div class="panel">
+        <p>HTML es el lenguaje de marcado para la web.</p>
+      </div>
+
+      <button class="accordion">Sección 2 - CSS</button>
+      <div class="panel">
+        <p>CSS da estilo a las páginas web.</p>
+      </div>
+
+      <button class="accordion">Sección 3 - JavaScript</button>
+      <div class="panel">
+        <p>JavaScript añade interactividad.</p>
+      </div>
+    </div>
+
+    <h3>Chatbox</h3>
+    <p><strong>Definición:</strong> Una chatbox es un componente de interfaz que simula una conversación en tiempo real. Implementa funcionalidades básicas de mensajería como entrada de texto, envío de mensajes y visualización del historial de conversación, demostrando integración entre HTML, CSS y JavaScript para crear interfaces interactivas.</p>
+    <div class="example">
+      <div id="chat-container" style="border: 1px solid #ccc; border-radius: 8px; padding: 10px; max-width: 300px;">
+        <div id="chat-messages" style="height: 150px; overflow-y: auto; margin-bottom: 10px; padding: 5px; background: #f9f9f9; border-radius: 5px;">
+          <div>Bienvenido al chat de desarrollo web</div>
+        </div>
+        <input type="text" id="chat-input" placeholder="Escribe un mensaje..." style="width: 70%; padding: 5px;">
+        <button onclick="sendMessage()" style="padding: 5px 10px;">Enviar</button>
+      </div>
+    </div>
+
+    <script>
+      function sendMessage() {
+        const input = document.getElementById('chat-input');
+        const messages = document.getElementById('chat-messages');
+        
+        if (input.value.trim() !== '') {
+          const message = document.createElement('div');
+          message.textContent = 'Usuario: ' + input.value;
+          messages.appendChild(message);
+          input.value = '';
+          messages.scrollTop = messages.scrollHeight;
+        }
+      }
+
+      document.getElementById('chat-input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          sendMessage();
+        }
+      });
+
+      const acc = document.getElementsByClassName("accordion");
+      for (let i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+          this.classList.toggle("active");
+          const panel = this.nextElementSibling;
+          if (panel.style.maxHeight) {
+            panel.style.maxHeight = null;
+          } else {
+            panel.style.maxHeight = panel.scrollHeight + "px";
+          }
+        });
+      }
+    </script>
+  </section>
+
+  <footer style="text-align: center; padding: 20px; background: #003366; color: white; margin-top: 40px;">
+    <p>Práctica de Implementación de Aplicaciones Web<p>
+  </footer>
+
+  <script>
+    const acc = document.getElementsByClassName("accordion");
+    for (let i = 0; i < acc.length; i++) {
+      acc[i].addEventListener("click", function() {
+        this.classList.toggle("active");
+        const panel = this.nextElementSibling;
+        if (panel.style.maxHeight) {
+          panel.style.maxHeight = null;
+        } else {
+          panel.style.maxHeight = panel.scrollHeight + "px";
+        }
+      });
+    }
+
+    const techInput = document.getElementById('techInput');
+    const techOutput = document.getElementById('techOutput');
+
+    techInput.addEventListener('input', () => {
+      const text = techInput.value;
+      techOutput.style.width = '0ch';
+      techOutput.style.animation = 'none';
+      
+      void techOutput.offsetWidth;
+      
+      techOutput.textContent = text;
+      techOutput.style.animation = `typing ${text.length*0.15}s steps(${text.length}, end), blink-caret 0.75s step-end infinite`;
+    });
+
+    const scrollElements = document.querySelectorAll('.scroll-element');
+
+    function handleScroll() {
+      const triggerBottom = window.innerHeight * 0.8;
+
+      scrollElements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+
+        if(elementTop < triggerBottom) {
+          element.classList.add('visible');
+        } else {
+          element.classList.remove('visible');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('load', handleScroll);
+
+    const rangeElement = document.getElementById('rangeElement');
+    const techRange = document.getElementById('techRange');
+
+    techRange.addEventListener('input', () => {
+      const scale = 1 + techRange.value / 100;
+      rangeElement.style.transform = `scale(${scale})`;
+    });
+
+    const style = document.createElement('style');
+    style.textContent = `
+      .typewriter {
+        font-family: monospace;
+        overflow: hidden;
+        border-right: .15em solid #333;
+        white-space: nowrap;
+        animation: typing 3s steps(20) 1, blink-caret 0.75s step-end infinite;
+        display: inline-block;
+        margin-top: 10px;
+      }
+      
+      @keyframes typing { 
+        from { width: 0; } 
+        to { width: 100%; } 
+      }
+      
+      @keyframes blink-caret { 
+        50% { border-color: transparent; } 
+      }
+
+      .scroll-element {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 1s ease-out;
+      }
+
+      .scroll-element.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .btn-transicion {
+        padding: 10px 20px;
+        background: #ff9800;
+        border: none;
+        color: white;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: all 0.5s;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+
+      .btn-transicion:hover {
+        background: #4caf50;
+        transform: scale(1.1);
+      }
+
+      @media (max-width: 600px) {
+        .media-demo { color: blue; font-weight:bold; }
+        .mobile-demo { color: green; }
+      }
+
+      @media (min-width: 601px) {
+        .media-demo { color: red; font-style:italic; }
+        .mobile-demo { color: purple; }
+      }
+
+      @supports (display: grid) {
+        .feature-demo { background:#ffeb3b; padding:5px; border-radius:3px; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+<script>
+    // Animación typewriter
+    const techInput = document.getElementById('techInput');
+    const techOutput = document.getElementById('techOutput');
+
+    techInput.addEventListener('input', () => {
+        const text = techInput.value;
+        techOutput.style.width = '0ch';
+        techOutput.style.animation = 'none';
+        
+        void techOutput.offsetWidth;
+        
+        techOutput.textContent = text;
+        techOutput.style.animation = `typing ${text.length*0.15}s steps(${text.length}, end), blink-caret 0.75s step-end infinite`;
+    });
+
+    // Animación scroll
+    const scrollElements = document.querySelectorAll('.scroll-element');
+
+    function handleScroll() {
+        const triggerBottom = window.innerHeight * 0.8;
+
+        scrollElements.forEach(element => {
+            const elementTop = element.getBoundingClientRect().top;
+
+            if(elementTop < triggerBottom) {
+                element.classList.add('visible');
+            } else {
+                element.classList.remove('visible');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('load', handleScroll);
+
+    // Animación con rango
+    const rangeElement = document.getElementById('rangeElement');
+    const techRange = document.getElementById('techRange');
+
+    techRange.addEventListener('input', () => {
+        const scale = 1 + techRange.value / 100;
+        rangeElement.style.transform = `scale(${scale})`;
+    });
+
+    // Agregar estilos CSS para las animaciones
+    const style = document.createElement('style');
+    style.textContent = `
+        .typewriter {
+            font-family: monospace;
+            overflow: hidden;
+            border-right: .15em solid #333;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #333 }
+        }
+
+        .scroll-element {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease-out;
+        }
+
+        .scroll-element.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-transicion:hover {
+            background: #4caf50;
+            transform: scale(1.1);
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+</body>
+</html>
